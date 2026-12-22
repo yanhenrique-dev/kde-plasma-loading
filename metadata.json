@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "228758946+yanhenrique-dev@users.noreply.github.com",
+                "Name": "Yan Henridev"
+            }
+        ],
+        "Category": "",
+        "Description": "Cadê Plasma — animated loading splash screen (100 frames in loop) on a black background",
+        "Description[pt_BR]": "Tela de carregamento animada do Cadê Plasma (100 quadros em loop) sobre fundo preto",
+        "Id": "kde-plasma-loading",
+        "License": "MIT",
+        "Name": "Cadê Plasma Loading",
+        "Version": "1.0.0",
+        "Website": "https://github.com/yanhenrique-dev/kde-plasma-loading"
+    },
+    "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Logout;Lock;Suspend;Shutdown;Hibernate;Splash;",
+    "X-Plasma-APIVersion": "2"
+}
