@@ -3,9 +3,13 @@
 set -euo pipefail
 
 ID="kde-plasma-loading"
-DEST="$HOME/.local/share/plasma/look-and-feel/$ID"
+DEST="${XDG_DATA_HOME:-$HOME/.local/share}/plasma/look-and-feel/$ID"
 
-rm -rf "$DEST"
+if command -v kpackagetool6 >/dev/null 2>&1; then
+    kpackagetool6 -t Plasma/LookAndFeel -r "$ID" >/dev/null 2>&1 || rm -rf "$DEST"
+else
+    rm -rf "$DEST"
+fi
 echo "Removido: $DEST"
 
 # Se era o tema ativo, volta para o Breeze.

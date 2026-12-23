@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Gera dist/kde-plasma-loading-1.0.0.tar.gz — arquivo de upload da KDE Store
+# Gera dist/kde-plasma-loading-<versão>.tar.gz — arquivo de upload da KDE Store
 # (categoria "Plasma 6 Splashscreens") e da Release do GitHub.
 # Estrutura interna: pasta kde-plasma-loading/ com metadata.json + contents/.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 ID="kde-plasma-loading"
-VERSION="1.0.0"
+VERSION="$(sed -n 's/^[[:space:]]*"Version":[[:space:]]*"\([^"]*\)".*/\1/p' "$HERE/metadata.json" | head -n1)"
 STAGE="$HERE/dist/stage"
 OUT="$HERE/dist/$ID-$VERSION.tar.gz"
 

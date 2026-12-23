@@ -8,12 +8,12 @@
             }
         ],
         "Category": "",
-        "Description": "Cadê Plasma — animated loading splash screen (100 frames in loop) on a black background",
-        "Description[pt_BR]": "Tela de carregamento animada do Cadê Plasma (100 quadros em loop) sobre fundo preto",
+        "Description": "Cadê Plasma — vector animated loading splash screen (2.4 s loop) on a black background",
+        "Description[pt_BR]": "Tela de carregamento animada do Cadê Plasma em vetor (loop de 2,4 s) sobre fundo preto",
         "Id": "kde-plasma-loading",
         "License": "MIT",
         "Name": "Cadê Plasma Loading",
-        "Version": "1.0.0",
+        "Version": "1.1.0",
         "Website": "https://github.com/yanhenrique-dev/kde-plasma-loading"
     },
     "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Logout;Lock;Suspend;Shutdown;Hibernate;Splash;",
