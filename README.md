@@ -1,8 +1,8 @@
-# Cadê Plasma Loading — Tela de carregamento do KDE Plasma 6
+# KDE Plasma Loading — Tela de carregamento do KDE Plasma 6
 
 ![Animação do splash](screenshots/preview.webp)
 
-Tela de apresentação (splash/loading) animada para **KDE Plasma 6**: o logo do Cadê Plasma desenhado em **vetor no próprio QML** (três círculos e um chevron), em loop contínuo de **2,4 s**, sobre fundo preto.
+Tela de apresentação (splash/loading) animada para **KDE Plasma 6**: o logo do KDE Plasma desenhado em **vetor no próprio QML** (três círculos e um chevron), em loop contínuo de **2,4 s**, sobre fundo preto.
 
 > Esta é a versão **KSplash** (a tela que aparece enquanto o Plasma abre). A animação reaproveita os keyframes da versão Plymouth (boot) anterior, que não faz parte deste pacote.
 
@@ -24,14 +24,14 @@ cd kde-plasma-loading
 ```
 
 O script instala via `kpackagetool6 -t Plasma/LookAndFeel` (com fallback para cópia manual em `~/.local/share/plasma/look-and-feel/`).
-Depois selecione em **Cores e Temas → Tela de Apresentação** → **Cadê Plasma Loading**.
+Depois selecione em **Cores e Temas → Tela de Apresentação** → **KDE Plasma Loading**.
 
 ### 3) Manual com o tarball da Release
 
-Baixe `kde-plasma-loading-1.1.0.tar.gz` da [Release](https://github.com/yanhenrique-dev/kde-plasma-loading/releases) e rode:
+Baixe `kde-plasma-loading-1.1.1.tar.gz` da [Release](https://github.com/yanhenrique-dev/kde-plasma-loading/releases) e rode:
 
 ```bash
-kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.0.tar.gz
+kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.1.tar.gz
 ```
 
 ## Pré-visualizar sem aplicar
@@ -75,11 +75,12 @@ As curvas de easing (`ease-out`, `ease-in` e o overshoot final) são reproduzida
 A v1.0.0 usava 100 quadros PNG 400×400 (`source/render-frames.cjs`); eles foram substituídos por esta animação vetorial.
 
 Requer **Plasma 6** (Qt 6, Kirigami e QtQuick.Shapes já incluídos no Plasma). Licença **MIT** — veja [LICENSE](LICENSE).
+Projeto da comunidade, sem afiliação oficial com o KDE.
 
 ---
 
 ## English
 
-Animated splash (loading) screen for KDE Plasma 6: the Cadê Plasma logo is drawn as vector shapes directly in QML (three dots and a chevron), looping every 2.4 s over a black background. Because it is fully vector, it stays sharp at any resolution or scale factor (HiDPI/4K), the package is only a few KB, and the animation is synced to the display refresh. Sizing follows `Kirigami.Units.gridUnit * 16`, and a static logo is shown when animations/reduced motion are disabled.
+Animated splash (loading) screen for KDE Plasma 6: the KDE Plasma logo is drawn as vector shapes directly in QML (three dots and a chevron), looping every 2.4 s over a black background. Because it is fully vector, it stays sharp at any resolution or scale factor (HiDPI/4K), the package is only a few KB, and the animation is synced to the display refresh. Sizing follows `Kirigami.Units.gridUnit * 16`, and a static logo is shown when animations/reduced motion are disabled.
 
-Install via System Settings → Colors & Themes → Splash Screen → Get New…, with `./install.sh`, or with `kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.0.tar.gz`. Preview with `ksplashqml kde-plasma-loading --test`. Requires Plasma 6. MIT licensed.
+Install via System Settings → Colors & Themes → Splash Screen → Get New…, with `./install.sh`, or with `kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.1.tar.gz`. Preview with `ksplashqml kde-plasma-loading --test`. Requires Plasma 6. MIT licensed. Community project, not an official KDE release.

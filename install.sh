@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala o splash Cadê Plasma (KSplash, Plasma 6) para o usuário atual — sem root.
+# Instala o splash KDE Plasma Loading (KSplash, Plasma 6) para o usuário atual — sem root.
 # Depois selecione em: Preferências do Sistema → Cores e Temas → Tela de Apresentação.
 set -euo pipefail
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove o splash Cadê Plasma do usuário atual.
+# Remove o splash KDE Plasma Loading do usuário atual.
 set -euo pipefail
 
 ID="kde-plasma-loading"

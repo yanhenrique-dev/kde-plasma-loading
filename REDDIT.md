@@ -8,18 +8,18 @@
 
 ## Título (escolha um)
 
-1. Cadê Plasma Loading — a fully vector splash screen for KDE Plasma 6 (v1.1.0)
+1. KDE Plasma Loading — a fully vector splash screen for KDE Plasma 6 (v1.1.1)
 2. I rewrote my Plasma 6 splash screen as vector QML — no more 100 PNG frames
-3. Cadê Plasma Loading: animated vector splash screen for Plasma 6
+3. KDE Plasma Loading: animated vector splash screen for Plasma 6
 
 ## Texto (inglês — use este no r/kde)
 
 ```
 Hi r/kde,
 
-I made Cadê Plasma Loading, an animated splash screen for KDE Plasma 6, and just released v1.1.0.
+I made KDE Plasma Loading, an animated splash screen for KDE Plasma 6, and just released v1.1.1.
 
-It started as 100 PNG frames (400×400), which looked blurry on HiDPI/4K displays and decoded a new image every 25 ms. In v1.1.0 I rewrote the whole animation as vector shapes in QML: three dots and a chevron, drawn with QtQuick.Shapes and animated with a vsync-synced property animation. No raster images at all.
+It started as 100 PNG frames (400×400), which looked blurry on HiDPI/4K displays and decoded a new image every 25 ms. In the latest version (v1.1.1) I rewrote the whole animation as vector shapes in QML: three dots and a chevron, drawn with QtQuick.Shapes and animated with a vsync-synced property animation. No raster images at all.
 
 What changed:
 - Vector rendering: sharp at any resolution/scale (720p to 4K/HiDPI)
@@ -37,10 +37,10 @@ Install (Plasma 6):
     cd kde-plasma-loading
     ./install.sh
 
-Then pick "Cadê Plasma Loading" in System Settings → Colors & Themes → Splash Screen.
+Then pick "KDE Plasma Loading" in System Settings → Colors & Themes → Splash Screen.
 Preview without applying: ksplashqml kde-plasma-loading --test
 
-It's MIT-licensed and based on the Cadê Plasma logo animation I had made earlier for Plymouth. A KDE Store submission is coming; for now the GitHub repo is the place to get it.
+It's MIT-licensed and based on the KDE Plasma logo animation I had made earlier for Plymouth. It's a community project, not an official KDE release. A KDE Store submission is coming; for now the GitHub repo is the place to get it.
 
 Feedback and suggestions are welcome — especially from anyone running multi-monitor or unusual DPI setups. Happy to answer questions about the QML side too.
 ```
@@ -50,9 +50,9 @@ Feedback and suggestions are welcome — especially from anyone running multi-mo
 ```
 Oi, r/kde!
 
-Fiz o Cadê Plasma Loading, uma tela de carregamento animada para o KDE Plasma 6, e acabei de lançar a v1.1.0.
+Fiz o KDE Plasma Loading, uma tela de carregamento animada para o KDE Plasma 6, e acabei de lançar a v1.1.1.
 
-Começou como 100 quadros PNG (400×400), que ficavam borrados em telas HiDPI/4K e decodificavam uma imagem nova a cada 25 ms. Na v1.1.0 reescrevi toda a animação em vetor no QML: três círculos e um chevron, desenhados com QtQuick.Shapes e animados com uma animação sincronizada ao vsync. Sem imagens raster.
+Começou como 100 quadros PNG (400×400), que ficavam borrados em telas HiDPI/4K e decodificavam uma imagem nova a cada 25 ms. Na versão mais recente (v1.1.1) reescrevi toda a animação em vetor no QML: três círculos e um chevron, desenhados com QtQuick.Shapes e animados com uma animação sincronizada ao vsync. Sem imagens raster.
 
 O que mudou:
 - Renderização vetorial: nítido em qualquer resolução/escala (720p a 4K/HiDPI)
@@ -70,10 +70,10 @@ Instalação (Plasma 6):
     cd kde-plasma-loading
     ./install.sh
 
-Depois escolha "Cadê Plasma Loading" em Preferências do Sistema → Cores e Temas → Tela de Apresentação.
+Depois escolha "KDE Plasma Loading" em Preferências do Sistema → Cores e Temas → Tela de Apresentação.
 Pré-visualizar sem aplicar: ksplashqml kde-plasma-loading --test
 
-Licença MIT. A submissão na KDE Store está por vir; por enquanto o GitHub é o lugar para baixar.
+Licença MIT. É um projeto da comunidade, sem afiliação oficial com o KDE. A submissão na KDE Store está por vir; por enquanto o GitHub é o lugar para baixar.
 
 Feedback é bem-vindo — principalmente de quem usa múltiplos monitores ou DPI fora do comum.
 ```
@@ -81,5 +81,5 @@ Feedback é bem-vindo — principalmente de quem usa múltiplos monitores ou DPI
 ## Dicas para o post
 
 - Anexe o `screenshots/preview.mp4` como vídeo nativo do Reddit (não como link) para aparecer o player.
-- O logo é de um projeto pessoal ("Cadê Plasma"), não é um tema oficial do KDE; evite dar a entender que é oficial.
+- O tema se chama "KDE Plasma Loading", mas é um projeto da comunidade (não oficial do KDE); o próprio post já deixa isso claro.
 - Se o auto-promoção for questionada, deixe claro que é código aberto (MIT) e que está no GitHub.

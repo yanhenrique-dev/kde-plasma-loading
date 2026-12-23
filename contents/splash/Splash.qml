@@ -17,7 +17,7 @@ Rectangle {
     // 1 = inicial, 2..4 = sessão subindo, 5 = janela/desktop prontos, 6 = encerra.
     property int stage
 
-    // Logo "Cadê Plasma" desenhado em vetor (viewBox 1525 × 1467): três círculos
+    // Logo "KDE Plasma" desenhado em vetor (viewBox 1525 × 1467): três círculos
     // e um chevron animados nativamente em QML. Ciclo de 2,4 s, sem PNGs.
     readonly property bool motionEnabled: Kirigami.Units.longDuration > 1
     readonly property int cycleDuration: 2400
