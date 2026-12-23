@@ -12,8 +12,9 @@ Como a animação é vetorial (sem imagens raster), o logo fica nítido em qualq
 
 ### 1) Pelas Preferências do Sistema (recomendado)
 
-Preferências do Sistema → **Cores e Temas → Tela de Apresentação** → **Obter novos…**
-*(disponível na KDE Store após a publicação do tema — veja [STORE.md](STORE.md))*
+Preferências do Sistema → **Cores e Temas → Tela de Apresentação** → **Obter novos…** — procure por **KDE Plasma Loading**.
+
+Página do tema na KDE Store: https://store.kde.org/p/2385083/
 
 ### 2) Pelo script (sem root, só para o seu usuário)
 
@@ -83,4 +84,4 @@ Projeto da comunidade, sem afiliação oficial com o KDE.
 
 Animated splash (loading) screen for KDE Plasma 6: the KDE Plasma logo is drawn as vector shapes directly in QML (three dots and a chevron), looping every 2.4 s over a black background. Because it is fully vector, it stays sharp at any resolution or scale factor (HiDPI/4K), the package is only a few KB, and the animation is synced to the display refresh. Sizing follows `Kirigami.Units.gridUnit * 16`, and a static logo is shown when animations/reduced motion are disabled.
 
-Install via System Settings → Colors & Themes → Splash Screen → Get New…, with `./install.sh`, or with `kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.1.tar.gz`. Preview with `ksplashqml kde-plasma-loading --test`. Requires Plasma 6. MIT licensed. Community project, not an official KDE release.
+Install via System Settings → Colors & Themes → Splash Screen → Get New… (or from the KDE Store page: https://store.kde.org/p/2385083/), with `./install.sh`, or with `kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.1.tar.gz`. Preview with `ksplashqml kde-plasma-loading --test`. Requires Plasma 6. MIT licensed. Community project, not an official KDE release.

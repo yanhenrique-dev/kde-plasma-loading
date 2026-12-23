@@ -1,6 +1,6 @@
-# Publicar na KDE Store — roteiro pronto
+# KDE Store — publicação e atualização
 
-Produto: **KDE Plasma Loading** · Categoria: **Plasma 6 Splashscreens**
+Produto: **KDE Plasma Loading** · Categoria: **Plasma 6 Splashscreens** · Página publicada: https://store.kde.org/p/2385083/
 Upload (passo único manual, exige login Opendesktop/Pling): https://store.kde.org/product/add
 
 ## Arquivos para enviar
@@ -52,8 +52,23 @@ Requer Plasma 6. Licença MIT. Projeto da comunidade, sem afiliação oficial co
 
 kde, plasma, plasma6, splash, splashscreen, loading, boot, animated, vector, minimal, black, logo
 
-## Depois de publicar
+## Atualizar o produto já publicado (2385083)
 
-1. Colar a URL do produto no README (seção de instalação) e no post do Reddit (`REDDIT.md`).
-2. Na KDE Store, conferir se o download baixa o `.tar.gz` e se ele instala pelo "Obter novos…" das Preferências (categoria Plasma 6 Splashscreens).
-3. Atualizações futuras: gerar novo tarball, subir nova versão do produto na loja e nova Release no GitHub com o mesmo arquivo.
+A KDE Store não tem API oficial de escrita — a atualização é feita pelo editor do produto (o mesmo caminho que o KNS/“Obter novos…” usa para baixar o arquivo).
+
+1. Entre em https://store.kde.org/ com a conta Opendesktop/Pling dona do produto.
+2. Clique no avatar/menu do usuário (canto superior direito) → **Products** → encontre **KDE Plasma Loading** → **Edit**. O editor também abre direto em https://store.kde.org/p/2385083/edit.
+3. **Basics**: ajuste o nome para `KDE Plasma Loading`, o campo **Version** para `1.1.1` e cole a descrição nova (seção acima). Troque a imagem de capa/preview por `contents/previews/splash.png` e, se houver campo de vídeo, envie `screenshots/preview.mp4` (ou `preview.webp`).
+4. **Files**: envie `dist/kde-plasma-loading-1.1.1.tar.gz` (gerado por `./scripts/package.sh`; mesmo arquivo da Release v1.1.1). Deixe o arquivo novo como compatível com OCS/“Get New Stuff” e **arquive/remova o tarball antigo (1.0.0)** — só o mais recente compatível deve ser oferecido em *Obter novos…*.
+5. **Changelogs**: adicione uma entrada `1.1.1` com o resumo (pode colar as notas da Release v1.1.1 do GitHub).
+6. Salve. A loja pode exibir *“Product will be validated from our moderators”* — é normal, aguarde a moderação/indexação (alguns minutos a algumas horas).
+7. Confira em outra máquina/sessão: Preferências do Sistema → Cores e Temas → Tela de Apresentação → **Obter novos…** deve baixar a v1.1.1; quem já tinha a 1.0.0 instalada vê a atualização disponível.
+
+### Automatizar as próximas atualizações (opcional)
+
+Existe uma GitHub Action não oficial, [LabyStudio/opendesktop-publish](https://github.com/LabyStudio/opendesktop-publish), que faz login no OpenDesktop e usa as mesmas páginas do editor para enviar o tarball de uma Release, ajustar a versão e publicar o changelog. Precisa guardar usuário/senha do OpenDesktop nos secrets do repositório (`OPENDESKTOP_USERNAME` / `OPENDESKTOP_PASSWORD`) e `product-id: 2385083`.
+
+## Depois de atualizar
+
+1. Conferir se o download da loja baixa o `.tar.gz` novo e se ele instala pelo “Obter novos…” das Preferências (categoria Plasma 6 Splashscreens).
+2. Atualizações futuras: gerar novo tarball, subir nova versão do produto na loja e nova Release no GitHub com o mesmo arquivo.

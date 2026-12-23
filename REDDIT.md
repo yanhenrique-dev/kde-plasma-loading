@@ -2,9 +2,9 @@
 
 - Subreddit: https://www.reddit.com/r/kde/
 - Link do projeto: https://github.com/yanhenrique-dev/kde-plasma-loading
+- Link na KDE Store: https://store.kde.org/p/2385083/
 - Vídeo para anexar (upload nativo do Reddit): `screenshots/preview.mp4` (640×360, 60 fps, 4,8 s — 2 ciclos)
 - Imagem estática (alternativa): `contents/previews/splash.png` (1920×1080)
-- Se o tema já estiver publicado na KDE Store, adicione o link da loja junto ao do GitHub.
 
 ## Título (escolha um)
 
@@ -37,10 +37,10 @@ Install (Plasma 6):
     cd kde-plasma-loading
     ./install.sh
 
-Then pick "KDE Plasma Loading" in System Settings → Colors & Themes → Splash Screen.
+Or get it from System Settings → Colors & Themes → Splash Screen → Get New…, then pick "KDE Plasma Loading".
 Preview without applying: ksplashqml kde-plasma-loading --test
 
-It's MIT-licensed and based on the KDE Plasma logo animation I had made earlier for Plymouth. It's a community project, not an official KDE release. A KDE Store submission is coming; for now the GitHub repo is the place to get it.
+It's MIT-licensed and based on the KDE Plasma logo animation I had made earlier for Plymouth. It's a community project, not an official KDE release. It's also on the KDE Store: https://store.kde.org/p/2385083/ (or install from the repo below).
 
 Feedback and suggestions are welcome — especially from anyone running multi-monitor or unusual DPI setups. Happy to answer questions about the QML side too.
 ```
@@ -70,10 +70,10 @@ Instalação (Plasma 6):
     cd kde-plasma-loading
     ./install.sh
 
-Depois escolha "KDE Plasma Loading" em Preferências do Sistema → Cores e Temas → Tela de Apresentação.
+Ou pegue em Preferências do Sistema → Cores e Temas → Tela de Apresentação → Obter novos… e escolha "KDE Plasma Loading".
 Pré-visualizar sem aplicar: ksplashqml kde-plasma-loading --test
 
-Licença MIT. É um projeto da comunidade, sem afiliação oficial com o KDE. A submissão na KDE Store está por vir; por enquanto o GitHub é o lugar para baixar.
+Licença MIT. É um projeto da comunidade, sem afiliação oficial com o KDE. Também está na KDE Store: https://store.kde.org/p/2385083/ (ou instale pelo repositório abaixo).
 
 Feedback é bem-vindo — principalmente de quem usa múltiplos monitores ou DPI fora do comum.
 ```
