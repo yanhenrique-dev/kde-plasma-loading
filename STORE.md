@@ -17,7 +17,13 @@ Upload (passo único manual, exige login Opendesktop/Pling): https://store.kde.o
 
 KDE Plasma Loading — Splash Screen for KDE Plasma 6
 
-## Descrição (copiar/colar — inglês, público da loja)
+## Resumo curto (campo "Summary"/linha curta, se existir)
+
+```
+Animated vector splash screen for KDE Plasma 6 — sharp at any resolution, no PNG frames.
+```
+
+## Product Description (copiar/colar — inglês, público da loja)
 
 ```
 Animated loading splash screen for KDE Plasma 6.
@@ -31,7 +37,10 @@ kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.1.tar.gz
 
 Preview without applying:  ksplashqml kde-plasma-loading --test
 
-Requires Plasma 6. MIT licensed. Community project, not an official KDE release. Source and install/remove scripts on GitHub.
+Requires Plasma 6. MIT licensed. Community project, not an official KDE release.
+
+Project page, source and install/remove scripts:
+https://github.com/yanhenrique-dev/kde-plasma-loading
 ```
 
 ## Descrição em português (alternativa)
@@ -46,6 +55,9 @@ O tamanho segue unidades do Kirigami, a animação é sincronizada à taxa de at
 Instale em Preferências do Sistema > Cores e Temas > Tela de Apresentação > Obter novos, ou manualmente com o kpackagetool6. Pré-visualize com: ksplashqml kde-plasma-loading --test
 
 Requer Plasma 6. Licença MIT. Projeto da comunidade, sem afiliação oficial com o KDE.
+
+Página do projeto, código-fonte e scripts de instalação/remoção:
+https://github.com/yanhenrique-dev/kde-plasma-loading
 ```
 
 ## Tags sugeridas
