@@ -111,3 +111,17 @@ for (const k of ["ticketUrl", "pploadApiUri", "client_id", "owner_id", "addpploa
     console.log(`DIAG3 [${k}#${count}@${pos}]`, clean(s5.slice(Math.max(0, pos - 500), pos + 1100)).slice(0, 1700));
   }
 }
+
+// --- diagnóstico 4: trecho do fluxo de ticket/upload/registro ---
+for (const k of ["pploadApiUri +", "ticket.", "upload_url", "form.append('file'", "addpploadfile", "updatepploadfile"]) {
+  let from = 0, count = 0;
+  while (count < 6) {
+    const pos = s5.indexOf(k, from);
+    if (pos < 0) break;
+    count++; from = pos + k.length;
+    console.log(`DIAG4 [${k}#${count}@${pos}]`, clean(s5.slice(Math.max(0, pos - 250), pos + 750)).slice(0, 1100));
+  }
+}
+for (let start = 41400; start < 47200; start += 2100) {
+  console.log(`DIAG4 SLICE ${start}`, clean(s5.slice(start, start + 2100)));
+}
