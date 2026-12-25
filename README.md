@@ -62,6 +62,7 @@ screenshots/               preview.webp / preview.mp4 / contact-sheet.png
 STORE.md                   Roteiro + textos prontos para publicar/atualizar na KDE Store
 REDDIT.md                  Texto pronto para divulgar no r/kde
 .github/workflows/kde-store.yml  Publica cada Release automaticamente na KDE Store (action não oficial)
+.github/actions/opendesktop-publish/  Cópia local da action com patch do fluxo de upload ticket
 ```
 
 ## Personalizar a animação

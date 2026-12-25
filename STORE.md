@@ -78,7 +78,9 @@ A KDE Store não tem API oficial de escrita — a atualização é feita pelo ed
 
 ### Atualização automática (GitHub Actions)
 
-O workflow [`.github/workflows/kde-store.yml`](.github/workflows/kde-store.yml) publica cada **GitHub Release** novo na KDE Store usando a action não oficial [LabyStudio/opendesktop-publish](https://github.com/LabyStudio/opendesktop-publish) (fixada no commit da v1.1.1). Não existe API oficial de escrita da OpenDesktop; a action faz login e usa as mesmas páginas do editor do produto.
+O workflow [`.github/workflows/kde-store.yml`](.github/workflows/kde-store.yml) publica cada **GitHub Release** novo na KDE Store usando uma cópia local da action não oficial [LabyStudio/opendesktop-publish](https://github.com/LabyStudio/opendesktop-publish) v1.1.1 (MIT), em `.github/actions/opendesktop-publish/`. Não existe API oficial de escrita da OpenDesktop; a action faz login e usa as mesmas páginas do editor do produto.
+
+O patch local implementa o novo fluxo de upload da OpenDesktop: a página de edição agora expõe `data-uploadticket-uri` e emite um ticket assinado (`POST /p/<id>/uploadticket/`) em vez de embutir `fileUri`/`client_id`/`owner_id` no HTML — a versão original da action falha com `the edit page has no fileServerUri, clientId, ownerId`.
 
 O que o workflow faz quando uma Release é publicada:
 - baixa o asset `kde-plasma-loading-*.tar.gz` da Release e envia em **Files**;
@@ -95,7 +97,7 @@ O que o workflow faz quando uma Release é publicada:
 2. Gere a Release normalmente (`git tag vX.Y.Z && git push origin vX.Y.Z` e `gh release create vX.Y.Z dist/kde-plasma-loading-X.Y.Z.tar.gz ...` — com `metadata.json` já na versão X.Y.Z). O evento `release: published` dispara o workflow.
 3. Para testar sem alterar nada: aba **Actions → Publish to KDE Store → Run workflow**, deixe `dry_run` marcado (padrão) e opcionalmente informe o `tag`. O log mostra o que seria enviado/arquivado. Para publicar manualmente uma Release existente, rode de novo com `dry_run` desmarcado.
 
-Observações: a action é de terceiros e pode quebrar se a OpenDesktop mudar o HTML do editor; rode o dry-run depois de atualizar o commit fixado. O workflow não altera nome, descrição nem imagens de preview do produto — isso continua sendo editado no site.
+Observações: a action é de terceiros (cópia local com patch) e pode quebrar se a OpenDesktop mudar o HTML do editor; rode o dry-run antes de publicar. O workflow não altera nome, descrição nem imagens de preview do produto — isso continua sendo editado no site.
 
 ## Depois de atualizar
 
