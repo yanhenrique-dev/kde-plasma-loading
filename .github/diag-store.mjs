@@ -1,0 +1,78 @@
+// Diagnóstico temporário: mostra apenas a ESTRUTURA da página de edição da KDE Store
+// (nomes de campos, atributos data-*, variáveis e endpoints), sem cookies/senhas/tokens.
+import { OpenDesktop } from "/tmp/op/src/opendesktop.js";
+import { Session } from "/tmp/op/src/session.js";
+
+const base = "https://www.opendesktop.org";
+const productId = "2385083";
+const session = new Session({
+  userAgent: "opendesktop-publish-action/1 (+https://github.com/LabyStudio/opendesktop-publish)",
+});
+session.jar.set(new URL(base).hostname, "verified", "1");
+
+const od = new OpenDesktop({ session, baseUrl: base, productId });
+await od.login(process.env.OD_USER, process.env.OD_PASS);
+const res = await session.request({ url: `${base}/p/${productId}/edit` });
+const html = res.text;
+console.log("DIAG status", res.status, "finalPath", new URL(res.url).pathname, "len", html.length);
+console.log("DIAG title", (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]?.trim());
+
+let ctx;
+try {
+  ctx = await od.openProduct();
+  const safeCtx = {};
+  for (const [k, v] of Object.entries(ctx)) {
+    if (k === "formEntries") safeCtx.formEntries = v.map((e) => `${e.name}:${e.type ?? ""}`).slice(0, 150);
+    else if (k === "editUrl" || k === "formAction") safeCtx[k] = v ? new URL(v).pathname : v;
+    else safeCtx[k] = typeof v === "string" && v.length > 300 ? v.slice(0, 300) + "…" : v;
+  }
+  console.log("DIAG ctx", JSON.stringify(safeCtx));
+} catch (e) {
+  console.log("DIAG openProduct error", e.message);
+}
+
+for (const m of html.matchAll(/<form\b[^>]*>/gi)) {
+  console.log("DIAG FORM", m[0].replace(/\s+/g, " ").slice(0, 260));
+}
+const fields = new Set();
+for (const m of html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)) {
+  const attrs = m[2];
+  const name = (attrs.match(/\bname\s*=\s*["']([^"']+)["']/i) || [])[1];
+  const type = (attrs.match(/\btype\s*=\s*["']([^"']+)["']/i) || [])[1];
+  if (name) fields.add(`${m[1].toLowerCase()}:${name}${type ? ":" + type : ""}`);
+}
+console.log("DIAG FIELDS", [...fields].slice(0, 160).join(", "));
+
+const dataAttrs = {};
+for (const m of html.matchAll(/\b(data-[a-z0-9_-]+)\s*=\s*["']([^"']*)["']/gi)) {
+  const k = m[1].toLowerCase();
+  const v = m[2];
+  if (/ppload|file|upload|collection|uri|ajax|project|product|edit/.test(k)) {
+    dataAttrs[k] = v.length > 200 ? v.slice(0, 200) + "…" : v;
+  }
+}
+console.log("DIAG DATA", JSON.stringify(dataAttrs));
+
+const varNames = new Set();
+for (const m of html.matchAll(/\b(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=/g)) varNames.add(m[1]);
+for (const m of html.matchAll(/window\.([A-Za-z_$][\w$]*)\s*=/g)) varNames.add("window." + m[1]);
+console.log("DIAG VARS", [...varNames].filter((n) => /file|upload|client|owner|ppload|collection|api|uri|url/i.test(n)).join(", "));
+
+for (const name of ["fileUri", "client_id", "owner_id", "file_uri", "uploadUri", "upload_uri"]) {
+  const re = new RegExp(`\\b(?:var|let|const)\\s+${name}\\s*=\\s*["']([^"']*)["']`);
+  const mm = html.match(re);
+  if (mm) console.log("DIAG VAR", name, "=>", mm[1].slice(0, 120));
+}
+for (const m of html.matchAll(/\.append\(\s*["']([^"']+)["']\s*,\s*["']([^"']*)["']\s*\)/g)) {
+  console.log("DIAG APPEND", m[1], "=>", m[2].slice(0, 80));
+}
+
+const srcs = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]);
+console.log("DIAG SCRIPTS", srcs.map((s) => { try { return new URL(s, res.url).pathname; } catch { return s; } }).join(", "));
+
+const hints = new Set();
+for (const m of html.matchAll(/["']([^"']*(?:ppload|file\/?server|upload|addppload|updateppload|deleteppload|fileUri|client_id|owner_id)[^"']*)["']/gi)) {
+  const s = m[1];
+  if (s.length < 180 && !/token|csrf|secret|password/i.test(s)) hints.add(s);
+}
+console.log("DIAG HINTS\n" + [...hints].slice(0, 60).join("\n"));
