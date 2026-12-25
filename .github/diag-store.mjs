@@ -125,3 +125,39 @@ for (const k of ["pploadApiUri +", "ticket.", "upload_url", "form.append('file'"
 for (let start = 41400; start < 47200; start += 2100) {
   console.log(`DIAG4 SLICE ${start}`, clean(s5.slice(start, start + 2100)));
 }
+
+// --- diagnóstico 5: endpoints de metadata/tags/changelog no HTML novo ---
+for (const k of ["updatepploadfile", "ocs_compatible", "updatefiletag", "saveupdateajax", "deletepploadfile", "file_version", "file_description", "tag_id", "getupdatesajax", "uploadticket"]) {
+  let from = 0, count = 0;
+  const seen = new Set();
+  while (count < 5) {
+    const pos = s5.indexOf(k, from);
+    if (pos < 0) break;
+    count++; from = pos + k.length;
+    const snippet = clean(s5.slice(Math.max(0, pos - 220), pos + 620)).slice(0, 860);
+    if (seen.has(snippet)) continue;
+    seen.add(snippet);
+    console.log(`DIAG5 [${k}#${count}@${pos}]`, snippet);
+  }
+}
+// outros scripts inline (não o #5) que mencionem updatepploadfile/ocs_compatible/saveupdateajax
+inlineScripts.forEach((s, idx) => {
+  if (idx === 5) return;
+  for (const k of ["updatepploadfile", "ocs_compatible", "saveupdateajax", "update-text", "file_description"]) {
+    const pos = s.indexOf(k);
+    if (pos >= 0) console.log(`DIAG5 SCRIPT#${idx} [${k}@${pos}]`, clean(s.slice(Math.max(0, pos - 250), pos + 650)).slice(0, 900));
+  }
+});
+// procurar também em todos os scripts da página (não só inline) via bundles referenciados
+const bundleUrls = srcs.map((s) => { try { return new URL(s, res.url).toString(); } catch { return null; } }).filter(Boolean).filter((u) => /bundle|script2|\.js/.test(u));
+for (const bu of bundleUrls) {
+  try {
+    const r = await session.request({ url: bu });
+    if (r.status !== 200) continue;
+    const t = r.text;
+    for (const k of ["updatepploadfile", "ocs_compatible", "uploadticket", "saveupdateajax"]) {
+      const pos = t.indexOf(k);
+      if (pos >= 0) console.log(`DIAG5 BUNDLE ${new URL(bu).pathname} [${k}@${pos}]`, clean(t.slice(Math.max(0, pos - 220), pos + 520)).slice(0, 760));
+    }
+  } catch {}
+}
