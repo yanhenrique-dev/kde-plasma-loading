@@ -24,7 +24,7 @@ Rectangle {
     readonly property real viewWidth: 1525
     readonly property real viewHeight: 1467
     readonly property color logoColor: "#f5f6f7"
-    readonly property real logoSize: Kirigami.Units.gridUnit * 16
+    readonly property real logoSize: Kirigami.Units.gridUnit * 14
 
     // Fase do ciclo (0..1), avançada de forma sincronizada aos quadros da tela.
     property real phase: 0

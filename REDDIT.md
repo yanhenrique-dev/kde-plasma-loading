@@ -8,7 +8,7 @@
 
 ## Título (escolha um)
 
-1. KDE Plasma Loading — a fully vector splash screen for KDE Plasma 6 (v1.1.1)
+1. KDE Plasma Loading — a fully vector splash screen for KDE Plasma 6 (v1.1.2)
 2. I rewrote my Plasma 6 splash screen as vector QML — no more 100 PNG frames
 3. KDE Plasma Loading: animated vector splash screen for Plasma 6
 
@@ -17,14 +17,14 @@
 ```
 Hi r/kde,
 
-I made KDE Plasma Loading, an animated splash screen for KDE Plasma 6, and just released v1.1.1.
+I made KDE Plasma Loading, an animated splash screen for KDE Plasma 6, and just released v1.1.2.
 
-It started as 100 PNG frames (400×400), which looked blurry on HiDPI/4K displays and decoded a new image every 25 ms. In the latest version (v1.1.1) I rewrote the whole animation as vector shapes in QML: three dots and a chevron, drawn with QtQuick.Shapes and animated with a vsync-synced property animation. No raster images at all.
+It started as 100 PNG frames (400×400), which looked blurry on HiDPI/4K displays and decoded a new image every 25 ms. In the latest version (v1.1.2) I rewrote the whole animation as vector shapes in QML: three dots and a chevron, drawn with QtQuick.Shapes and animated with a vsync-synced property animation. No raster images at all.
 
 What changed:
 - Vector rendering: sharp at any resolution/scale (720p to 4K/HiDPI)
 - Much smaller package (~0.9 MB of PNGs → a few KB of QML)
-- Sizing follows Kirigami.Units (gridUnit * 16)
+- Sizing follows Kirigami.Units (gridUnit * 14)
 - Respects the reduced-motion / animations-disabled preference: shows a static logo
 - Fade in/out uses Kirigami.Units durations, matching the rest of Plasma
 - Scripts now install/remove through kpackagetool6 (Plasma/LookAndFeel)
@@ -50,14 +50,14 @@ Feedback and suggestions are welcome — especially from anyone running multi-mo
 ```
 Oi, r/kde!
 
-Fiz o KDE Plasma Loading, uma tela de carregamento animada para o KDE Plasma 6, e acabei de lançar a v1.1.1.
+Fiz o KDE Plasma Loading, uma tela de carregamento animada para o KDE Plasma 6, e acabei de lançar a v1.1.2.
 
-Começou como 100 quadros PNG (400×400), que ficavam borrados em telas HiDPI/4K e decodificavam uma imagem nova a cada 25 ms. Na versão mais recente (v1.1.1) reescrevi toda a animação em vetor no QML: três círculos e um chevron, desenhados com QtQuick.Shapes e animados com uma animação sincronizada ao vsync. Sem imagens raster.
+Começou como 100 quadros PNG (400×400), que ficavam borrados em telas HiDPI/4K e decodificavam uma imagem nova a cada 25 ms. Na versão mais recente (v1.1.2) reescrevi toda a animação em vetor no QML: três círculos e um chevron, desenhados com QtQuick.Shapes e animados com uma animação sincronizada ao vsync. Sem imagens raster.
 
 O que mudou:
 - Renderização vetorial: nítido em qualquer resolução/escala (720p a 4K/HiDPI)
 - Pacote muito menor (~0,9 MB de PNGs → poucos KB de QML)
-- Tamanho segue Kirigami.Units (gridUnit * 16)
+- Tamanho segue Kirigami.Units (gridUnit * 14)
 - Respeita a preferência de reduzir movimento/animações desativadas: mostra o logo estático
 - Fade in/out usa durações do Kirigami.Units, como o resto do Plasma
 - Scripts agora instalam/removem via kpackagetool6 (Plasma/LookAndFeel)

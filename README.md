@@ -6,7 +6,7 @@ Tela de apresentação (splash/loading) animada para **KDE Plasma 6**: o logo do
 
 > Esta é a versão **KSplash** (a tela que aparece enquanto o Plasma abre). A animação reaproveita os keyframes da versão Plymouth (boot) anterior, que não faz parte deste pacote.
 
-Como a animação é vetorial (sem imagens raster), o logo fica nítido em qualquer resolução/escala (HiDPI/4K), o pacote tem poucos KB e a animação é sincronizada aos quadros da tela. O tamanho segue `Kirigami.Units.gridUnit * 16` e, quando o usuário desativa animações/"reduzir movimento", o logo aparece estático.
+Como a animação é vetorial (sem imagens raster), o logo fica nítido em qualquer resolução/escala (HiDPI/4K), o pacote tem poucos KB e a animação é sincronizada aos quadros da tela. O tamanho segue `Kirigami.Units.gridUnit * 14` e, quando o usuário desativa animações/"reduzir movimento", o logo aparece estático.
 
 ## Instalação
 
@@ -29,10 +29,10 @@ Depois selecione em **Cores e Temas → Tela de Apresentação** → **KDE Plasm
 
 ### 3) Manual com o tarball da Release
 
-Baixe `kde-plasma-loading-1.1.1.tar.gz` da [Release](https://github.com/yanhenrique-dev/kde-plasma-loading/releases) e rode:
+Baixe `kde-plasma-loading-1.1.2.tar.gz` da [Release](https://github.com/yanhenrique-dev/kde-plasma-loading/releases) e rode:
 
 ```bash
-kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.1.tar.gz
+kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.2.tar.gz
 ```
 
 ## Pré-visualizar sem aplicar
@@ -70,7 +70,7 @@ Tudo fica em `contents/splash/Splash.qml`:
 - geometria dos 3 círculos (`LogoDot`) e do chevron (`PathSvg`) nas coordenadas do viewBox 1525×1467;
 - tempos e escalas em `dotDefinitions`, `dotTimes`, `dotScales`, `chevronTimes` e `chevronValues`;
 - duração do ciclo em `cycleDuration` (2400 ms) e cor em `logoColor`;
-- tamanho em `logoSize` (`Kirigami.Units.gridUnit * 16`).
+- tamanho em `logoSize` (`Kirigami.Units.gridUnit * 14`).
 
 As curvas de easing (`ease-out`, `ease-in` e o overshoot final) são reproduzidas em `bezierEasing()`.
 A v1.0.0 usava 100 quadros PNG 400×400 (`source/render-frames.cjs`); eles foram substituídos por esta animação vetorial.
@@ -82,6 +82,6 @@ Projeto da comunidade, sem afiliação oficial com o KDE.
 
 ## English
 
-Animated splash (loading) screen for KDE Plasma 6: the KDE Plasma logo is drawn as vector shapes directly in QML (three dots and a chevron), looping every 2.4 s over a black background. Because it is fully vector, it stays sharp at any resolution or scale factor (HiDPI/4K), the package is only a few KB, and the animation is synced to the display refresh. Sizing follows `Kirigami.Units.gridUnit * 16`, and a static logo is shown when animations/reduced motion are disabled.
+Animated splash (loading) screen for KDE Plasma 6: the KDE Plasma logo is drawn as vector shapes directly in QML (three dots and a chevron), looping every 2.4 s over a black background. Because it is fully vector, it stays sharp at any resolution or scale factor (HiDPI/4K), the package is only a few KB, and the animation is synced to the display refresh. Sizing follows `Kirigami.Units.gridUnit * 14`, and a static logo is shown when animations/reduced motion are disabled.
 
-Install via System Settings → Colors & Themes → Splash Screen → Get New… (or from the KDE Store page: https://store.kde.org/p/2385083/), with `./install.sh`, or with `kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.1.tar.gz`. Preview with `ksplashqml kde-plasma-loading --test`. Requires Plasma 6. MIT licensed. Community project, not an official KDE release.
+Install via System Settings → Colors & Themes → Splash Screen → Get New… (or from the KDE Store page: https://store.kde.org/p/2385083/), with `./install.sh`, or with `kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.2.tar.gz`. Preview with `ksplashqml kde-plasma-loading --test`. Requires Plasma 6. MIT licensed. Community project, not an official KDE release.

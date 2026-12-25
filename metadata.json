@@ -13,7 +13,7 @@
         "Id": "kde-plasma-loading",
         "License": "MIT",
         "Name": "KDE Plasma Loading",
-        "Version": "1.1.1",
+        "Version": "1.1.2",
         "Website": "https://github.com/yanhenrique-dev/kde-plasma-loading"
     },
     "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Logout;Lock;Suspend;Shutdown;Hibernate;Splash;",

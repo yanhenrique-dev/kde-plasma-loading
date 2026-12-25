@@ -7,7 +7,7 @@ Upload (passo único manual, exige login Opendesktop/Pling): https://store.kde.o
 
 | Campo da loja | Arquivo |
 |---|---|
-| Arquivo do produto (.tar.gz) | `dist/kde-plasma-loading-1.1.1.tar.gz` (gerar com `./scripts/package.sh`; mesmo arquivo anexado à Release v1.1.1) |
+| Arquivo do produto (.tar.gz) | `dist/kde-plasma-loading-1.1.2.tar.gz` (gerar com `./scripts/package.sh`; mesmo arquivo anexado à Release v1.1.2) |
 | Imagem de capa / preview | `contents/previews/splash.png` (1920×1080) |
 | Preview animado/vídeo (se houver campo) | `screenshots/preview.webp` ou `screenshots/preview.mp4` (640×360, 60 fps) |
 | Código-fonte / Homepage | https://github.com/yanhenrique-dev/kde-plasma-loading |
@@ -33,7 +33,7 @@ The KDE Plasma logo is drawn as vector shapes directly in QML (three dots and a 
 Sizing follows Kirigami units, the animation is synced to the display refresh, and the logo is shown static when reduced motion / animations are disabled.
 
 Install via System Settings > Colors & Themes > Splash Screen > Get New, or manually:
-kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.1.tar.gz
+kpackagetool6 -t Plasma/LookAndFeel -i kde-plasma-loading-1.1.2.tar.gz
 
 Preview without applying:  ksplashqml kde-plasma-loading --test
 
@@ -70,11 +70,11 @@ A KDE Store não tem API oficial de escrita — a atualização é feita pelo ed
 
 1. Entre em https://store.kde.org/ com a conta Opendesktop/Pling dona do produto.
 2. Clique no avatar/menu do usuário (canto superior direito) → **Products** → encontre **KDE Plasma Loading** → **Edit**. O editor também abre direto em https://store.kde.org/p/2385083/edit.
-3. **Basics**: ajuste o nome para `KDE Plasma Loading`, o campo **Version** para `1.1.1` e cole a descrição nova (seção acima). Troque a imagem de capa/preview por `contents/previews/splash.png` e, se houver campo de vídeo, envie `screenshots/preview.mp4` (ou `preview.webp`).
-4. **Files**: envie `dist/kde-plasma-loading-1.1.1.tar.gz` (gerado por `./scripts/package.sh`; mesmo arquivo da Release v1.1.1). Deixe o arquivo novo como compatível com OCS/“Get New Stuff” e **arquive/remova o tarball antigo (1.0.0)** — só o mais recente compatível deve ser oferecido em *Obter novos…*.
-5. **Changelogs**: adicione uma entrada `1.1.1` com o resumo (pode colar as notas da Release v1.1.1 do GitHub).
+3. **Basics**: ajuste o nome para `KDE Plasma Loading`, o campo **Version** para `1.1.2` e cole a descrição nova (seção acima). Troque a imagem de capa/preview por `contents/previews/splash.png` e, se houver campo de vídeo, envie `screenshots/preview.mp4` (ou `preview.webp`).
+4. **Files**: envie `dist/kde-plasma-loading-1.1.2.tar.gz` (gerado por `./scripts/package.sh`; mesmo arquivo da Release v1.1.2). Deixe o arquivo novo como compatível com OCS/“Get New Stuff” e **arquive/remova o tarball antigo (1.1.1 ou anterior)** — só o mais recente compatível deve ser oferecido em *Obter novos…*.
+5. **Changelogs**: adicione uma entrada `1.1.2` com o resumo (pode colar as notas da Release v1.1.2 do GitHub).
 6. Salve. A loja pode exibir *“Product will be validated from our moderators”* — é normal, aguarde a moderação/indexação (alguns minutos a algumas horas).
-7. Confira em outra máquina/sessão: Preferências do Sistema → Cores e Temas → Tela de Apresentação → **Obter novos…** deve baixar a v1.1.1; quem já tinha a 1.0.0 instalada vê a atualização disponível.
+7. Confira em outra máquina/sessão: Preferências do Sistema → Cores e Temas → Tela de Apresentação → **Obter novos…** deve baixar a v1.1.2; quem já tinha a 1.0.0 instalada vê a atualização disponível.
 
 ### Automatizar as próximas atualizações (opcional)
 
