@@ -76,3 +76,23 @@ for (const m of html.matchAll(/["']([^"']*(?:ppload|file\/?server|upload|addpplo
   if (s.length < 180 && !/token|csrf|secret|password/i.test(s)) hints.add(s);
 }
 console.log("DIAG HINTS\n" + [...hints].slice(0, 60).join("\n"));
+
+// --- diagnóstico 2: valores de variáveis e trechos de scripts inline ligados ao upload ---
+const safeValue = (s) => String(s).replace(/[A-Za-z0-9+/_=-]{32,}/g, "<REDACTED>").replace(/\?[^"'\s<>]+/g, "?<query>").slice(0, 300);
+for (const name of ["pploadApiUri", "ticketUrl", "collectionId", "maxFiles", "cntFiles", "uploadFile", "url", "fileId", "uploadId", "fileVersion"]) {
+  const re = new RegExp(`\\b(?:var|let|const)\\s+${name}\\s*=\\s*([^;\\n]+)`);
+  const mm = html.match(re);
+  if (mm) console.log("DIAG2 VAR", name, "=>", safeValue(mm[1].trim()));
+}
+const inlineScripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+const keywords = ["uploadticket", "pploadApiUri", "ticketUrl", "ppload-api-uri", "uploadticket-uri", "addpploadfile", "client_id", "owner_id", "collection_id"];
+inlineScripts.forEach((s, idx) => {
+  const hits = keywords.filter((k) => s.includes(k));
+  if (!hits.length) return;
+  console.log(`DIAG2 SCRIPT#${idx} len=${s.length} hits=${hits.join(",")}`);
+  for (const k of hits.slice(0, 3)) {
+    const pos = s.indexOf(k);
+    const chunk = s.slice(Math.max(0, pos - 600), Math.min(s.length, pos + 900));
+    console.log(`DIAG2 CHUNK[${k}]`, safeValue(chunk).replace(/\s+/g, " "));
+  }
+});
