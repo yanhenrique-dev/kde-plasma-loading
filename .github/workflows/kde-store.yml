@@ -26,8 +26,10 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
       - name: Publish release to KDE Store (2385083)
-        uses: LabyStudio/opendesktop-publish@1189234f8ceb3e6413a5474e52d84a2496baf79d # v1.1.1
+        uses: ./.github/actions/opendesktop-publish
         with:
           product-id: "2385083"
           username: ${{ secrets.OPENDESKTOP_USERNAME }}
