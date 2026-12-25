@@ -161,3 +161,29 @@ for (const bu of bundleUrls) {
     }
   } catch {}
 }
+
+// --- diagnóstico 6: OCS compatible e estrutura de getfilesajax/uploadticket ---
+for (const re of [/ocs[_ -]?compat/gi]) {
+  let m, c = 0;
+  while ((m = re.exec(html)) && c < 8) {
+    c++;
+    const pos = m.index;
+    console.log(`DIAG6 HTML[${m[0]}@${pos}]`, clean(html.slice(Math.max(0, pos - 220), pos + 420)).slice(0, 660));
+  }
+}
+for (const bu of bundleUrls) {
+  try {
+    const r = await session.request({ url: bu });
+    if (r.status !== 200) continue;
+    const t = r.text;
+    const re = /ocs[_ -]?compat/gi;
+    let m, c = 0;
+    while ((m = re.exec(t)) && c < 4) {
+      c++;
+      const pos = m.index;
+      console.log(`DIAG6 BUNDLE ${new URL(bu).pathname}[${m[0]}@${pos}]`, clean(t.slice(Math.max(0, pos - 220), pos + 420)).slice(0, 660));
+    }
+  } catch {}
+}
+// keys of data attributes / inputs mentioning ocs
+for (const m of html.matchAll(/(?:name|id|data-[a-z0-9_-]+)\s*=\s*["'][^"']*ocs[^"']*["']/gi)) console.log("DIAG6 ATTR", m[0].slice(0, 160));
