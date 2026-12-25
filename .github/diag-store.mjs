@@ -96,3 +96,18 @@ inlineScripts.forEach((s, idx) => {
     console.log(`DIAG2 CHUNK[${k}]`, safeValue(chunk).replace(/\s+/g, " "));
   }
 });
+
+// --- diagnóstico 3: contexto maior ao redor do fluxo de uploadticket ---
+const clean = (s) => String(s).replace(/[A-Za-z0-9+/_=-]{40,}/g, "<REDACTED>").replace(/\?[^"'\s<>]+/g, "?<query>").replace(/\s+/g, " ");
+const s5 = inlineScripts[5] ?? "";
+for (const k of ["ticketUrl", "pploadApiUri", "client_id", "owner_id", "addpploadfile", "uploadticket", "createUpload", "api/"]) {
+  let from = 0;
+  let count = 0;
+  while (count < 4) {
+    const pos = s5.indexOf(k, from);
+    if (pos < 0) break;
+    count++;
+    from = pos + k.length;
+    console.log(`DIAG3 [${k}#${count}@${pos}]`, clean(s5.slice(Math.max(0, pos - 500), pos + 1100)).slice(0, 1700));
+  }
+}
