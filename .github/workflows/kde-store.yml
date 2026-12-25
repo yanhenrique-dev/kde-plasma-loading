@@ -1,0 +1,40 @@
+name: Publish to KDE Store
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da Release a publicar (ex.: v1.1.2). Vazio = última Release publicada."
+        required: false
+        type: string
+      dry_run:
+        description: "Apenas simular (não altera nada na KDE Store)"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kde-store-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish release to KDE Store (2385083)
+        uses: LabyStudio/opendesktop-publish@1189234f8ceb3e6413a5474e52d84a2496baf79d # v1.1.1
+        with:
+          product-id: "2385083"
+          username: ${{ secrets.OPENDESKTOP_USERNAME }}
+          password: ${{ secrets.OPENDESKTOP_PASSWORD }}
+          release: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || 'auto' }}
+          release-assets: kde-plasma-loading-*.tar.gz
+          archive-previous: all
+          archive-method: ocs-incompatible
+          ocs-compatible: true
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}

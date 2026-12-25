@@ -59,8 +59,9 @@ contents/
 install.sh / uninstall.sh  Instala/remove via kpackagetool6 (com fallback manual)
 scripts/package.sh         Gera dist/kde-plasma-loading-<versão>.tar.gz (upload KDE Store)
 screenshots/               preview.webp / preview.mp4 / contact-sheet.png
-STORE.md                   Roteiro + textos prontos para publicar na KDE Store
+STORE.md                   Roteiro + textos prontos para publicar/atualizar na KDE Store
 REDDIT.md                  Texto pronto para divulgar no r/kde
+.github/workflows/kde-store.yml  Publica cada Release automaticamente na KDE Store (action não oficial)
 ```
 
 ## Personalizar a animação

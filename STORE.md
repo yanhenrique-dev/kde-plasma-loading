@@ -76,9 +76,26 @@ A KDE Store não tem API oficial de escrita — a atualização é feita pelo ed
 6. Salve. A loja pode exibir *“Product will be validated from our moderators”* — é normal, aguarde a moderação/indexação (alguns minutos a algumas horas).
 7. Confira em outra máquina/sessão: Preferências do Sistema → Cores e Temas → Tela de Apresentação → **Obter novos…** deve baixar a v1.1.2; quem já tinha a 1.0.0 instalada vê a atualização disponível.
 
-### Automatizar as próximas atualizações (opcional)
+### Atualização automática (GitHub Actions)
 
-Existe uma GitHub Action não oficial, [LabyStudio/opendesktop-publish](https://github.com/LabyStudio/opendesktop-publish), que faz login no OpenDesktop e usa as mesmas páginas do editor para enviar o tarball de uma Release, ajustar a versão e publicar o changelog. Precisa guardar usuário/senha do OpenDesktop nos secrets do repositório (`OPENDESKTOP_USERNAME` / `OPENDESKTOP_PASSWORD`) e `product-id: 2385083`.
+O workflow [`.github/workflows/kde-store.yml`](.github/workflows/kde-store.yml) publica cada **GitHub Release** novo na KDE Store usando a action não oficial [LabyStudio/opendesktop-publish](https://github.com/LabyStudio/opendesktop-publish) (fixada no commit da v1.1.1). Não existe API oficial de escrita da OpenDesktop; a action faz login e usa as mesmas páginas do editor do produto.
+
+O que o workflow faz quando uma Release é publicada:
+- baixa o asset `kde-plasma-loading-*.tar.gz` da Release e envia em **Files**;
+- define **Version** com o número do tag (sem o `v`, ex.: `v1.1.3` → `1.1.3`);
+- usa as notas da Release como entrada de **Changelogs** (título = versão);
+- marca o arquivo novo como **OCS compatible** (aparece em *Obter novos…*);
+- marca os arquivos antigos como **OCS incompatible** (`archive-previous: all`, `archive-method: ocs-incompatible`) — só o mais recente é oferecido aos apps, os antigos continuam baixáveis na página.
+
+**Configuração única (uma vez por repositório):**
+1. Em https://github.com/yanhenrique-dev/kde-plasma-loading/settings/secrets/actions crie os *Repository secrets*:
+   - `OPENDESKTOP_USERNAME` — e-mail ou usuário da conta OpenDesktop/Pling dona do produto;
+   - `OPENDESKTOP_PASSWORD` — a senha dessa conta.
+   (Contas com 2FA/verificação extra podem bloquear o login automatizado; nesse caso use o fluxo manual acima.)
+2. Gere a Release normalmente (`git tag vX.Y.Z && git push origin vX.Y.Z` e `gh release create vX.Y.Z dist/kde-plasma-loading-X.Y.Z.tar.gz ...` — com `metadata.json` já na versão X.Y.Z). O evento `release: published` dispara o workflow.
+3. Para testar sem alterar nada: aba **Actions → Publish to KDE Store → Run workflow**, deixe `dry_run` marcado (padrão) e opcionalmente informe o `tag`. O log mostra o que seria enviado/arquivado. Para publicar manualmente uma Release existente, rode de novo com `dry_run` desmarcado.
+
+Observações: a action é de terceiros e pode quebrar se a OpenDesktop mudar o HTML do editor; rode o dry-run depois de atualizar o commit fixado. O workflow não altera nome, descrição nem imagens de preview do produto — isso continua sendo editado no site.
 
 ## Depois de atualizar
 
