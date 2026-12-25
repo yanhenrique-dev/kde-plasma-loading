@@ -187,3 +187,31 @@ for (const bu of bundleUrls) {
 }
 // keys of data attributes / inputs mentioning ocs
 for (const m of html.matchAll(/(?:name|id|data-[a-z0-9_-]+)\s*=\s*["'][^"']*ocs[^"']*["']/gi)) console.log("DIAG6 ATTR", m[0].slice(0, 160));
+
+// --- diagnóstico 7: tag groups, getfilesajax e formato do uploadticket ---
+const AJ = { "X-Requested-With": "XMLHttpRequest", Accept: "application/json, text/javascript, */*; q=0.01", Referer: `${base}/p/${productId}/edit` };
+try {
+  const tg = await session.request({ url: `${base}/p/${productId}/gettaggroupsforcatajax?project_cat_id=716`, headers: AJ });
+  console.log("DIAG7 TAGGROUPS status", tg.status, "len", tg.text.length, "head", clean(tg.text).slice(0, 500));
+} catch (e) { console.log("DIAG7 TAGGROUPS err", e.message); }
+for (const qs of ["format=json&perpage=1000&status=active&ignore_status_code=0", "format=json&perpage=1000&status=all&ignore_status_code=1"]) {
+  try {
+    const gf = await session.request({ url: `${base}/p/${productId}/getfilesajax?${qs}`, headers: AJ });
+    console.log(`DIAG7 FILES[${qs.slice(0,40)}] status`, gf.status, "body", clean(gf.text).slice(0, 700));
+  } catch (e) { console.log("DIAG7 FILES err", e.message); }
+}
+try {
+  const tk = await session.request({ method: "POST", url: `${base}/p/${productId}/uploadticket/`, headers: { ...AJ, "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" }, body: { type: "form", fields: [["file_id", ""]] } });
+  let j; try { j = JSON.parse(tk.text); } catch {}
+  console.log("DIAG7 TICKET status", tk.status, "json?", !!j, "keys", j ? Object.keys(j).join(",") : clean(tk.text).slice(0, 300));
+  if (j) {
+    const info = {};
+    for (const k of Object.keys(j)) {
+      const v = j[k];
+      if (["url"].includes(k)) info[k] = typeof v === "string" ? `string(host=${(() => { try { return new URL(v).host; } catch { return "?"; } })()})` : typeof v;
+      else if (["method", "file_id", "collection_id", "status"].includes(k)) info[k] = v;
+      else info[k] = typeof v + (typeof v === "string" ? `(len=${v.length})` : "");
+    }
+    console.log("DIAG7 TICKET info", JSON.stringify(info));
+  }
+} catch (e) { console.log("DIAG7 TICKET err", e.message); }
